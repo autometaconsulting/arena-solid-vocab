@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Are.na Solid Vocabulary</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 720px; margin: 4rem auto; padding: 0 1.5rem; color: #111; line-height: 1.6; }
+    h1 { font-size: 1.5rem; margin-bottom: 0.25rem; }
+    .ns { font-family: monospace; font-size: 0.9rem; background: #f4f4f4; padding: 0.75rem 1rem; border-radius: 6px; word-break: break-all; margin: 1.5rem 0; }
+    table { width: 100%; border-collapse: collapse; margin-top: 1.5rem; font-size: 0.9rem; }
+    th { text-align: left; border-bottom: 2px solid #ddd; padding: 0.5rem 0.75rem; }
+    td { padding: 0.5rem 0.75rem; border-bottom: 1px solid #eee; vertical-align: top; }
+    td:first-child { font-family: monospace; white-space: nowrap; }
+    a { color: #0066cc; }
+    h2 { margin-top: 2.5rem; font-size: 1.1rem; }
+  </style>
+</head>
+<body>
+
+<h1>Are.na Solid Vocabulary</h1>
+<p>Ontology for representing <a href="https://are.na">Are.na</a> channels, blocks, and connections as RDF in a Solid pod.</p>
+
+<div class="ns">Namespace: https://autometaconsulting.github.io/arena-solid-vocab/ns#</div>
+
+<p>
+  Download: <a href="ns.ttl">ns.ttl</a> (Turtle)
+</p>
+
+<h2>Classes</h2>
+<table>
+  <tr><th>Term</th><th>Description</th></tr>
+  <tr><td>arena:Block</td><td>An Are.na block — base type for all content units.</td></tr>
+  <tr><td>arena:TextBlock</td><td>A block containing text or markdown content.</td></tr>
+  <tr><td>arena:ImageBlock</td><td>A block containing an image, stored content-addressed in the pod.</td></tr>
+  <tr><td>arena:LinkBlock</td><td>A block representing a URL/link.</td></tr>
+  <tr><td>arena:AttachmentBlock</td><td>A block containing a file attachment (PDF, etc.).</td></tr>
+  <tr><td>arena:EmbedBlock</td><td>A block containing an embeddable media source (video, etc.).</td></tr>
+  <tr><td>arena:Channel</td><td>A named, ordered collection of blocks.</td></tr>
+  <tr><td>arena:Connection</td><td>An edge between a block and a channel, with position and timestamp.</td></tr>
+</table>
+
+<h2>Properties</h2>
+<table>
+  <tr><th>Term</th><th>Description</th></tr>
+  <tr><td>arena:arenaId</td><td>Numeric ID assigned by Are.na. Stable across API calls. (xsd:integer)</td></tr>
+  <tr><td>arena:contains</td><td>Shortcut from a Channel to a Block it contains.</td></tr>
+  <tr><td>arena:connects</td><td>The block a Connection points to.</td></tr>
+  <tr><td>arena:inChannel</td><td>The channel a Connection belongs to.</td></tr>
+  <tr><td>arena:position</td><td>Ordinal position of a block within a channel. (xsd:integer)</td></tr>
+  <tr><td>arena:connectedAt</td><td>When the block was connected to the channel. (xsd:dateTime)</td></tr>
+  <tr><td>arena:content</td><td>Text or markdown content of a TextBlock.</td></tr>
+  <tr><td>arena:contentHtml</td><td>HTML-rendered version of a TextBlock's content.</td></tr>
+  <tr><td>arena:sourceUrl</td><td>Source URL for LinkBlock and EmbedBlock.</td></tr>
+  <tr><td>arena:imageUrl</td><td>Pod-stored copy of the image (content-addressed).</td></tr>
+  <tr><td>arena:attachmentUrl</td><td>Pod-stored copy of the attachment (content-addressed).</td></tr>
+  <tr><td>arena:originalUrl</td><td>Original Are.na CDN URL, preserved for provenance.</td></tr>
+  <tr><td>arena:fileSize</td><td>Size in bytes of the stored file. (xsd:integer)</td></tr>
+  <tr><td>arena:filename</td><td>Original filename of the stored file.</td></tr>
+  <tr><td>arena:visibility</td><td>Are.na visibility setting for the block.</td></tr>
+  <tr><td>arena:channelStatus</td><td>Are.na channel status (e.g. public, private, closed).</td></tr>
+</table>
+
+<h2>Used with</h2>
+<p>
+  <a href="https://github.com/autometaconsulting/arena-solid-bridge">arena-solid-bridge</a> —
+  bidirectional sync between Are.na channels and a Solid pod.
+</p>
+
+</body>
+</html>
