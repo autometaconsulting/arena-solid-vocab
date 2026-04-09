@@ -1,4 +1,4 @@
-@prefix arena: <https://autometa-consulting.github.io/arena-solid-vocab/ns#> .
+@prefix arena: <https://autometaconsulting.github.io/arena-solid-vocab/ns#> .
 @prefix owl:   <http://www.w3.org/2002/07/owl#> .
 @prefix rdf:   <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
@@ -8,11 +8,11 @@
 
 # ── Ontology declaration ────────────────────────────────────────────────────
 
-<https://autometa-consulting.github.io/arena-solid-vocab/ns>
+<https://autometaconsulting.github.io/arena-solid-vocab/ns>
     a owl:Ontology ;
     dcterms:title "Are.na Solid Vocabulary" ;
     dcterms:description "Ontology for representing Are.na channels, blocks, and connections as RDF in a Solid pod." ;
-    dcterms:creator <https://github.com/autometa-consulting> .
+    dcterms:creator <https://github.com/autometaconsulting> .
 
 # ── Classes ─────────────────────────────────────────────────────────────────
 
