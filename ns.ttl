@@ -1,0 +1,186 @@
+@prefix arena: <https://autometa-consulting.github.io/arena-solid-vocab/ns#> .
+@prefix owl:   <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:   <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix schema: <https://schema.org/> .
+
+# ── Ontology declaration ────────────────────────────────────────────────────
+
+<https://autometa-consulting.github.io/arena-solid-vocab/ns>
+    a owl:Ontology ;
+    dcterms:title "Are.na Solid Vocabulary" ;
+    dcterms:description "Ontology for representing Are.na channels, blocks, and connections as RDF in a Solid pod." ;
+    dcterms:creator <https://github.com/autometa-consulting> .
+
+# ── Classes ─────────────────────────────────────────────────────────────────
+
+arena:Block
+    a owl:Class ;
+    rdfs:label "Block" ;
+    rdfs:comment "An Are.na block — the base type for all content units." .
+
+arena:TextBlock
+    a owl:Class ;
+    rdfs:subClassOf arena:Block ;
+    rdfs:label "Text Block" ;
+    rdfs:comment "A block containing text or markdown content." .
+
+arena:ImageBlock
+    a owl:Class ;
+    rdfs:subClassOf arena:Block ;
+    rdfs:label "Image Block" ;
+    rdfs:comment "A block containing an image, stored content-addressed in the pod." .
+
+arena:LinkBlock
+    a owl:Class ;
+    rdfs:subClassOf arena:Block ;
+    rdfs:label "Link Block" ;
+    rdfs:comment "A block representing a URL/link." .
+
+arena:AttachmentBlock
+    a owl:Class ;
+    rdfs:subClassOf arena:Block ;
+    rdfs:label "Attachment Block" ;
+    rdfs:comment "A block containing a file attachment (PDF, etc.), stored content-addressed in the pod." .
+
+arena:EmbedBlock
+    a owl:Class ;
+    rdfs:subClassOf arena:Block ;
+    rdfs:label "Embed Block" ;
+    rdfs:comment "A block containing an embeddable media source (video, etc.)." .
+
+arena:Channel
+    a owl:Class ;
+    rdfs:label "Channel" ;
+    rdfs:comment "A named, ordered collection of blocks." .
+
+arena:Connection
+    a owl:Class ;
+    rdfs:label "Connection" ;
+    rdfs:comment "An edge between a block and a channel, carrying position and timestamp." .
+
+# ── Properties: identity ────────────────────────────────────────────────────
+
+arena:arenaId
+    a owl:DatatypeProperty ;
+    rdfs:label "Are.na ID" ;
+    rdfs:comment "The numeric ID assigned by Are.na. Stable across API calls." ;
+    rdfs:domain [ owl:unionOf (arena:Block arena:Channel arena:Connection) ] ;
+    rdfs:range xsd:integer .
+
+# ── Properties: channel structure ───────────────────────────────────────────
+
+arena:contains
+    a owl:ObjectProperty ;
+    rdfs:label "contains" ;
+    rdfs:comment "Shortcut from a Channel to a Block it contains (via a Connection)." ;
+    rdfs:domain arena:Channel ;
+    rdfs:range arena:Block .
+
+arena:channelStatus
+    a owl:DatatypeProperty ;
+    rdfs:label "channel status" ;
+    rdfs:comment "Are.na channel visibility status (e.g. 'public', 'private', 'closed')." ;
+    rdfs:domain arena:Channel ;
+    rdfs:range xsd:string .
+
+# ── Properties: connection ──────────────────────────────────────────────────
+
+arena:connects
+    a owl:ObjectProperty ;
+    rdfs:label "connects" ;
+    rdfs:comment "The block this connection points to." ;
+    rdfs:domain arena:Connection ;
+    rdfs:range arena:Block .
+
+arena:inChannel
+    a owl:ObjectProperty ;
+    rdfs:label "in channel" ;
+    rdfs:comment "The channel this connection belongs to." ;
+    rdfs:domain arena:Connection ;
+    rdfs:range arena:Channel .
+
+arena:position
+    a owl:DatatypeProperty ;
+    rdfs:label "position" ;
+    rdfs:comment "Ordinal position of a block within a channel." ;
+    rdfs:domain arena:Connection ;
+    rdfs:range xsd:integer .
+
+arena:connectedAt
+    a owl:DatatypeProperty ;
+    rdfs:label "connected at" ;
+    rdfs:comment "When the block was connected to the channel." ;
+    rdfs:domain arena:Connection ;
+    rdfs:range xsd:dateTime .
+
+# ── Properties: block content ────────────────────────────────────────────────
+
+arena:content
+    a owl:DatatypeProperty ;
+    rdfs:label "content" ;
+    rdfs:comment "Text or markdown content of a TextBlock." ;
+    rdfs:domain arena:TextBlock ;
+    rdfs:range xsd:string .
+
+arena:contentHtml
+    a owl:DatatypeProperty ;
+    rdfs:label "content (HTML)" ;
+    rdfs:comment "HTML-rendered version of a TextBlock's content." ;
+    rdfs:domain arena:TextBlock ;
+    rdfs:range xsd:string .
+
+arena:sourceUrl
+    a owl:DatatypeProperty ;
+    rdfs:label "source URL" ;
+    rdfs:comment "Source URL for LinkBlock and EmbedBlock." ;
+    rdfs:domain arena:Block ;
+    rdfs:range xsd:anyURI .
+
+arena:imageUrl
+    a owl:DatatypeProperty ;
+    rdfs:label "image URL" ;
+    rdfs:comment "Pod-stored copy of the image (content-addressed)." ;
+    rdfs:domain arena:ImageBlock ;
+    rdfs:range xsd:anyURI .
+
+arena:attachmentUrl
+    a owl:DatatypeProperty ;
+    rdfs:label "attachment URL" ;
+    rdfs:comment "Pod-stored copy of the attachment (content-addressed)." ;
+    rdfs:domain arena:AttachmentBlock ;
+    rdfs:range xsd:anyURI .
+
+arena:originalUrl
+    a owl:DatatypeProperty ;
+    rdfs:label "original URL" ;
+    rdfs:comment "Original Are.na CDN URL, preserved for provenance." ;
+    rdfs:domain arena:Block ;
+    rdfs:range xsd:anyURI .
+
+# ── Properties: file metadata ────────────────────────────────────────────────
+
+arena:fileSize
+    a owl:DatatypeProperty ;
+    rdfs:label "file size" ;
+    rdfs:comment "Size in bytes of the stored file." ;
+    rdfs:domain arena:Block ;
+    rdfs:range xsd:integer .
+
+arena:filename
+    a owl:DatatypeProperty ;
+    rdfs:label "filename" ;
+    rdfs:comment "Original filename of the stored file." ;
+    rdfs:domain arena:Block ;
+    rdfs:range xsd:string .
+
+# ── Properties: visibility ───────────────────────────────────────────────────
+
+arena:visibility
+    a owl:DatatypeProperty ;
+    rdfs:label "visibility" ;
+    rdfs:comment "Are.na visibility setting for the block." ;
+    rdfs:domain arena:Block ;
+    rdfs:range xsd:string .
